@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>लेबर हिसाब</title>
+<meta name="claude:search" content="लेबर हिसाब: मज़दूरों की हाज़िरी (पूरा, आधा, गैरहाज़िर), दिहाड़ी, भुगतान और बकाया का हिसाब। कैश बुक, बैकअप और WhatsApp पर रिपोर्ट भेजना। Labour attendance, wages and dues register.">
+<style>
+:root{--bg:#f3f5f4;--card:#fff;--ink:#111;--mut:#6b7270;--line:#e3e7e6;--blue:#1d5fd6;--green:#2fa36b;--red:#e0523a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121416;--card:#1c1f22;--ink:#f1f1f1;--mut:#9aa0a6;--line:#2c3035;--blue:#6fa3ff;--green:#41c184;--red:#ff7b63;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#121416;--card:#1c1f22;--ink:#f1f1f1;--mut:#9aa0a6;--line:#2c3035;--blue:#6fa3ff;--green:#41c184;--red:#ff7b63;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,'Noto Sans Devanagari',sans-serif;padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+#app{max-width:520px;margin:auto}
+main{padding:10px 14px}
+h1{font-size:1.6rem;margin:6px 0 8px}
+h2{font-size:1.2rem;margin:0;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.top{display:flex;align-items:center;gap:8px;margin:4px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.card.np{padding:0;overflow:hidden}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.row2{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.row2 input{flex:1;min-width:0}
+.right{text-align:right}
+.link{cursor:pointer}
+.mut{color:var(--mut);font-size:.9rem}
+.big{font-size:2rem;font-weight:800;margin:2px 0}
+.red{color:var(--red)}.green{color:var(--green)}
+input,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;margin:4px 0}
+.mon{width:auto;margin:0;padding:6px 8px}
+.btn,.pill,.ico{font:inherit;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px;cursor:pointer}
+.btn{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600;width:100%;margin-top:6px}
+.pill{border-radius:999px;white-space:nowrap;color:var(--blue);border-color:var(--blue);background:transparent}
+.pill.red{color:var(--red);border-color:var(--red)}
+.pill.wide{width:100%;margin-top:6px}
+.ico{border:none;background:none;font-size:1.5rem;padding:0 6px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:8px;margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.st small{display:block;color:var(--mut);font-size:.78rem}
+.st b{font-size:1rem}
+.tabs{display:flex;border-bottom:1px solid var(--line);margin:6px 0}
+.tabs button{flex:1;background:none;border:none;color:var(--mut);padding:11px 4px;font:inherit;font-weight:700;letter-spacing:.02em;border-bottom:3px solid transparent;cursor:pointer}
+.tabs button.on{color:var(--blue);border-bottom-color:var(--blue)}
+.hd{font-weight:800}
+.money{background:none;border:none;color:var(--ink);font:inherit;font-weight:600;text-align:right;padding:8px 0;cursor:pointer}
+.day.row2{display:flex}
+.day{display:grid;grid-template-columns:48px 1fr 70px;align-items:center;gap:8px;padding:9px 12px;border-top:1px solid var(--line)}
+.day:first-child{border-top:none}
+.dn{text-align:center;line-height:1.15}
+.dn small{display:block;color:var(--mut)}
+.chips{display:flex;gap:5px}
+.chip{padding:0;width:44px;height:36px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--mut);font:inherit;font-weight:700;cursor:pointer}
+.chip.p.sel{background:var(--green);border-color:var(--green);color:#fff}
+.chip.h.sel{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip.a.sel{background:var(--red);border-color:var(--red);color:#fff}
+.amt{text-align:right;font-weight:600}
+.nav{position:fixed;bottom:0;left:0;right:0;max-width:520px;margin:auto;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+.nav button{flex:1;background:none;border:none;color:var(--mut);padding:8px 0;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.nav button.on{color:var(--blue);font-weight:700}
+.fab{position:fixed;bottom:calc(76px + env(safe-area-inset-bottom,0px));right:max(14px,calc(50% - 246px));max-width:75%;overflow:hidden;text-overflow:ellipsis;background:#000;color:#fff;border:none;border-radius:999px;padding:12px 22px;font:inherit;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer;white-space:nowrap;z-index:4}
+.rep{white-space:pre-line;margin:0 0 6px}
+#st{color:var(--mut);font-size:.85rem;min-height:1.3em;text-align:center;padding:4px 8px 0}
+</style></head><body>
+<div id="st">डेटा खुल रहा है…</div>
+<div id="app"></div>
+<script>
+const $=id=>document.getElementById(id);
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const rs=n=>'₹'+(Math.round(n*10)/10).toLocaleString('en-IN');
+const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const WD=['रवि','सोम','मंगल','बुध','गुरु','शुक्र','शनि'];
+let list={},col=null,ready=false,tab='labor',openId=null,wTab='att',month=todayStr().slice(0,7),ask=null,addOpen=false,showRep=false;
+const setSt=t=>{$('st').textContent=t};
+function monthDays(m){const[y,mo]=m.split('-').map(Number);const n=new Date(y,mo,0).getDate();
+ return Array.from({length:n},(_,i)=>({key:`${m}-${String(i+1).padStart(2,'0')}`,dn:i+1,wd:WD[new Date(y,mo-1,i+1).getDay()]}))}
+const dayPay=(a,w)=>a.u*(a.r??w.r);
+let payDate=null;
+function calc(w,m){let earn=0,days=0,half=0,ab=0,adv=0,tot=0,paid=0;
+ for(const[k,a] of Object.entries(w.att||{})){const v=dayPay(a,w);tot+=v;
+  if(k.startsWith(m)){earn+=v;if(a.u===1)days++;else if(a.u===.5)half++;else ab++}}
+ for(const p of Object.values(w.pay||{})){paid+=p.a;if(p.d.startsWith(m))adv+=p.a}
+ return{days,half,ab,earn,adv,due:tot-paid}}
+function stat(l,v){return el('div',{className:'st'},el('small',{textContent:l}),el('b',{textContent:v}))}
+let queue=Promise.resolve();
+function save(id,w){
+ if(w)list[id]=w;else delete list[id];
+ render();
+ queue=queue.then(async()=>{
+  if(col){w?await col.doc(id).set(w):await col.doc(id).delete()}
+  else localStorage.setItem('lh',JSON.stringify(list));
+ }).catch(()=>setSt('सेव नहीं हुआ। इंटरनेट देखें और दोबारा करें।'));
+}
+function edit(id,fn){const w=JSON.parse(JSON.stringify(list[id]));w.att=w.att||{};w.pay=w.pay||{};fn(w);save(id,w)}
+function reportText(id){const w=list[id],c=calc(w,month),all=calc(w,'');const[y,m]=month.split('-');
+ return `${w.n} — ${m}/${y}\nउपस्थित: ${c.days}, आधा: ${c.half}, गैरहाज़िर: ${c.ab}\nइस महीने की कमाई: ${rs(c.earn)}\nइस महीने दिया: ${rs(c.adv)}\nकुल बकाया: ${rs(all.due)}`}
+function shareWA(id){const t=reportText(id);const w=window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');
+ if(!w)navigator.clipboard?.writeText(t).then(()=>setSt('रिपोर्ट कॉपी हो गई, WhatsApp में चिपकाएँ')).catch(()=>setSt('यह रिपोर्ट WhatsApp पर भेजने के लिए कॉपी करें'))}
+
+function nav(){
+ const n=el('nav',{className:'nav'});
+ for(const[k,ic,t] of[['labor','👥','लेबर'],['cash','📒','कैश बुक'],['settings','⚙️','सेटिंग्स']])
+  n.append(el('button',{className:tab===k&&!openId?'on':'',onclick:()=>{tab=k;openId=null;render()}},el('span',{textContent:ic}),el('small',{textContent:t})));
+ return n}
+
+function laborView(){
+ const v=el('div');
+ v.append(el('div',{className:'top'},el('h1',{textContent:'लेबर',style:'flex:1;margin:0'}),
+  el('button',{className:'pill',textContent:addOpen?'बंद करें':'+ नया मज़दूर',onclick:()=>{addOpen=!addOpen;render()}})));
+ if(addOpen){
+  const n=el('input',{placeholder:'मज़दूर का नाम'}),r=el('input',{placeholder:'दिहाड़ी ₹ (प्रति दिन)',type:'number',inputMode:'decimal'});
+  v.append(el('div',{className:'card'},n,r,el('button',{className:'btn',textContent:'सेव करें',onclick:()=>{
+   const nm=n.value.trim(),rt=+r.value;if(!nm||!(rt>0))return;addOpen=false;save('w'+Date.now(),{n:nm,r:rt,att:{},pay:{}})}})));
+ }
+ const ids=Object.keys(list).sort((a,b)=>list[a].n.localeCompare(list[b].n,'hi'));
+ if(!ids.length)v.append(el('p',{className:'mut',textContent:'अभी कोई मज़दूर नहीं है। ऊपर "+ नया मज़दूर" दबाएँ।'}));
+ for(const id of ids){const w=list[id],c=calc(w,month),all=calc(w,'');
+  v.append(el('div',{className:'card row link',onclick:()=>{openId=id;wTab='att';showRep=false;ask=null;render()}},
+   el('div',{},el('b',{textContent:w.n}),el('div',{className:'mut',textContent:`₹${w.r}/दिन · इस महीने ${c.days} दिन उपस्थित`})),
+   el('div',{className:'right'},el('b',{className:all.due>0?'red':'green',textContent:rs(Math.abs(all.due))}),
+    el('div',{className:'mut',textContent:all.due>0?'बकाया':all.due<0?'एडवांस':'हिसाब बराबर'}))))}
+ return v}
+
+function workerView(id){
+ const w=list[id],c=calc(w,month),all=calc(w,'');const v=el('div');
+ v.append(el('div',{className:'top'},el('button',{className:'ico',textContent:'←',onclick:()=>{openId=null;render()}}),
+  el('h2',{textContent:w.n}),el('input',{type:'month',value:month,className:'mon',ariaLabel:'महीना',onchange:e=>{month=e.target.value||todayStr().slice(0,7);render()}})));
+ const rep=el('div',{className:'mut rep',textContent:reportText(id)});
+ const tb=(k,t)=>el('button',{className:wTab===k?'on':'',textContent:t,onclick:()=>{wTab=k;ask=null;payDate=null;render()}});
+ v.append(el('div',{className:'tabs'},tb('att','हाज़िरी'),tb('pay','भुगतान')));
+ v.append(el('div',{className:'card'},
+  el('div',{className:'mut',textContent:'इस महीने की कमाई'}),
+  el('div',{className:'row'},el('div',{className:'big',textContent:rs(c.earn)}),
+   el('button',{className:'pill',textContent:showRep?'रिपोर्ट बंद':'रिपोर्ट देखें',onclick:()=>{showRep=!showRep;render()}})),
+  showRep?rep:'',
+  el('div',{className:'stats'},stat('P',c.days),stat('A',c.ab),stat('½',c.half),stat('Adv',rs(c.adv)),stat('कुल बकाया',rs(all.due)))));
+
+ if(wTab==='att'){
+  const box=el('div',{className:'card np'});
+  box.append(el('div',{className:'day hd'},el('div',{className:'dn',textContent:'तारीख'}),el('div',{textContent:'हाज़िरी'}),el('div',{className:'amt',textContent:'एडवांस'})));
+  for(const d of monthDays(month)){const a=w.att?.[d.key];
+   const adv=Object.values(w.pay||{}).reduce((s,p)=>s+(p.d===d.key?p.a:0),0);
+   const chip=(u,t,cls)=>el('button',{className:'chip '+cls+(a&&a.u===u?' sel':''),textContent:t,onclick:()=>edit(id,x=>{const cur=x.att[d.key];
+    if(cur&&cur.u===u)delete x.att[d.key];else x.att[d.key]={u,r:cur?.r??x.r}})});
+   box.append(el('div',{className:'day'},
+    el('div',{className:'dn'},el('b',{textContent:String(d.dn).padStart(2,'0')}),el('small',{textContent:d.wd})),
+    el('div',{className:'chips'},chip(1,'P','p'),chip(.5,'½','h'),chip(0,'A','a')),
+    el('button',{className:'money',textContent:adv?rs(adv):'+ ₹',ariaLabel:'एडवांस जोड़ें',onclick:()=>{payDate=payDate===d.key?null:d.key;render()}})));
+   if(payDate===d.key){const h=el('input',{type:'number',inputMode:'decimal',placeholder:'एडवांस रकम ₹'}),k=el('input',{placeholder:'किस काम के लिए?'});
+    box.append(el('div',{className:'day row2'},h,k,el('button',{className:'pill',textContent:'एडवांस सेव करें',onclick:()=>{const n=+h.value;if(!(n>0))return;payDate=null;
+     edit(id,x=>{x.pay['p'+Date.now()]={d:d.key,a:n,n:k.value.trim()}})}})))}}
+  v.append(box);
+ } else {
+  const amt=el('input',{type:'number',placeholder:'रकम ₹',inputMode:'decimal'}),dt=el('input',{type:'date',value:todayStr()}),why=el('input',{placeholder:'किस काम के लिए?'});
+  v.append(el('div',{className:'card'},el('div',{className:'row2'},amt,dt),why,el('button',{className:'btn',textContent:'भुगतान जोड़ें',onclick:()=>{
+   const a=+amt.value;if(a>0)edit(id,x=>{x.pay['p'+Date.now()]={d:dt.value||todayStr(),a,n:why.value.trim()}})}})));
+  const ps=Object.entries(w.pay||{}).sort((a,b)=>b[1].d.localeCompare(a[1].d));
+  if(!ps.length)v.append(el('p',{className:'mut',textContent:'अभी कोई भुगतान दर्ज नहीं है।'}));
+  for(const[k,p] of ps)v.append(el('div',{className:'card row'},
+   el('div',{},el('b',{textContent:rs(p.a)}),el('div',{className:'mut',textContent:p.d+(p.n?' · '+p.n:'')})),
+   el('button',{className:'pill red',textContent:ask===k?'पक्का हटाएँ?':'हटाएँ',onclick:()=>{if(ask===k)edit(id,x=>{delete x.pay[k]});else{ask=k;render()}}})));
+ }
+
+ const rt=el('input',{type:'number',value:w.r,inputMode:'decimal'});
+ v.append(el('div',{className:'card row2'},el('span',{textContent:'रोज़ की दिहाड़ी ₹'}),rt,
+  el('button',{className:'pill',textContent:'बदलें',onclick:()=>{const n=+rt.value;if(n>0)edit(id,x=>{x.r=n})}})),
+  el('button',{className:'pill red wide',textContent:ask===id?'पक्का मिटाएँ?':'मज़दूर मिटाएँ',onclick:()=>{
+   if(ask===id){openId=null;save(id,null)}else{ask=id;render()}}}));
+ return v}
+
+function cashView(){
+ const v=el('div'),ids=Object.keys(list);let due=0,earn=0,paid=0;
+ for(const id of ids){const c=calc(list[id],month),a=calc(list[id],'');due+=a.due;earn+=c.earn;paid+=c.adv}
+ v.append(el('h1',{textContent:'कैश बुक'}),
+  el('div',{className:'card'},el('div',{className:'mut',textContent:'इस महीने की कुल कमाई'}),el('div',{className:'big',textContent:rs(earn)}),
+   el('div',{className:'stats'},stat('इस महीने दिया',rs(paid)),stat('कुल बकाया',rs(due)))));
+ for(const id of ids.sort((a,b)=>list[a].n.localeCompare(list[b].n,'hi'))){const a=calc(list[id],'');
+  v.append(el('div',{className:'card row link',onclick:()=>{openId=id;wTab='att';render()}},
+   el('b',{textContent:list[id].n}),el('b',{className:a.due>0?'red':'green',textContent:a.due<0?'एडवांस '+rs(-a.due):rs(a.due)})))}
+ if(!ids.length)v.append(el('p',{className:'mut',textContent:'पहले लेबर टैब में मज़दूर जोड़ें।'}));
+ return v}
+
+function settingsView(){
+ const v=el('div'),ta=el('textarea',{rows:4,placeholder:'बैकअप कोड यहाँ चिपकाएँ'});
+ v.append(el('h1',{textContent:'सेटिंग्स'}),
+  el('div',{className:'card'},el('b',{textContent:'बैकअप'}),
+   el('p',{className:'mut',textContent:'सारा डेटा एक कोड में कॉपी करें और नए फ़ोन पर उसी कोड से वापस लाएँ।'}),
+   el('button',{className:'btn',textContent:'बैकअप कोड कॉपी करें',onclick:()=>{const t=JSON.stringify(list);
+    navigator.clipboard?.writeText(t).then(()=>setSt('कॉपी हो गया')).catch(()=>{ta.value=t;setSt('नीचे दिया कोड कॉपी करें')})}}),
+   ta,el('button',{className:'pill wide',textContent:'कोड से डेटा वापस लाएँ',onclick:()=>{
+    try{const o=JSON.parse(ta.value);for(const[id,w] of Object.entries(o))save(id,w);setSt('डेटा वापस आ गया')}catch(e){setSt('कोड सही नहीं है')}}})),
+  el('div',{className:'card'},el('b',{textContent:'ऐप की जानकारी'}),
+   el('p',{className:'mut',textContent:'लेबर हिसाब · वर्ज़न 2.0 · डेटा आपके खाते में सेव होता है।'})));
+ return v}
+
+function render(){
+ if(!ready)return;
+ if(openId&&!list[openId])openId=null;
+ const app=$('app');app.textContent='';
+ const main=el('main');
+ main.append(openId?workerView(openId):tab==='labor'?laborView():tab==='cash'?cashView():settingsView());
+ app.append(main);
+ if(openId)app.append(el('button',{className:'fab',textContent:'💬 '+list[openId].n+' को भेजें',onclick:()=>shareWA(openId)}));
+ app.append(nav());
+}
+
+(async()=>{
+ try{
+  const db=await window.claude?.use('db'),user=await window.claude?.use('user');
+  const uid=db&&user?await user.id():null;
+  if(uid){col=db.collection('data/users/'+uid);
+   const t=setTimeout(()=>{if(!ready)setSt('डेटा नहीं खुला। इंटरनेट देखकर ऐप दोबारा खोलें।')},10000);
+   col.onSnapshot(q=>{
+    if(!ready&&q.metadata?.fromCache&&!q.docs.length)return;
+    list={};q.docs.forEach(d=>{list[d.id]=d.data()});
+    ready=true;clearTimeout(t);setSt('आपका डेटा ऑनलाइन सेव होता है।');
+    if(!document.activeElement?.matches('input,textarea'))render();
+   },()=>setSt('डेटा नहीं खुला। ऐप दोबारा खोलें।'));
+   return;
+  }
+ }catch(e){}
+ try{list=JSON.parse(localStorage.getItem('lh'))||{}}catch(e){}
+ ready=true;setSt('डेटा सिर्फ़ इसी फ़ोन के ब्राउज़र में सेव होगा।');render();
+})();
+</script></body></html>
